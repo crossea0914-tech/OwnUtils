@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>레기온 TD 2 웨이브 가이드</title>
+<title>레기온 TD 2 웨이브 가이드 v2026.11.29 21:07</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -25,6 +25,8 @@ h1,h2,.big{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:40
 h1{font-size:clamp(28px,4vw,44px)}h2{font-size:clamp(24px,3vw,32px);margin-bottom:6px}
 .top{background:var(--blue);color:#fff}
 .top p{margin:6px 0 0;color:#d6ddff;font-size:15px}
+.ver{font-family:"Noto Sans KR",sans-serif;font-size:15px;font-weight:500;color:#d6ddff;vertical-align:middle;white-space:nowrap}
+.top .verline{font-size:13px;margin-top:4px}
 .waves{display:flex;gap:6px;overflow-x:auto;padding:16px 0 4px;scroll-snap-type:x mandatory}
 .waves button{flex:none;scroll-snap-align:start;width:44px;height:44px;border-radius:10px;border:2px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:700 16px "Noto Sans KR",sans-serif;cursor:pointer}
 .waves button.boss{border-color:#ff8f9a}
@@ -96,6 +98,7 @@ footer{font-size:13px;color:var(--mute)}
 .rules .leg{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 8px;color:var(--mute)}
 .rules dl{display:grid;grid-template-columns:3.5em minmax(0,1fr);gap:8px 12px;margin:0 0 10px}
 .rules dt{font-weight:700}.rules dd{margin:0;max-width:80ch}
+.mt{border-collapse:collapse;margin:0 0 12px;font-size:13px}.mt caption{text-align:left;font-weight:700;margin-bottom:4px}.mt th,.mt td{border:1px solid var(--line);padding:4px 10px;text-align:right;white-space:nowrap}.mt th:first-child,.mt tbody th{text-align:left}.mt .up{background:var(--goodBg)}.mt .dn{background:var(--badBg)}
 .verdicts{list-style:none;padding:0;margin:0 0 8px;display:grid;gap:6px}
 .verdicts li{display:flex;gap:8px;align-items:baseline}
 .sw{flex:none;width:14px;height:14px;border-radius:4px;display:inline-block;transform:translateY(2px)}
@@ -115,7 +118,8 @@ footer{font-size:13px;color:var(--mute)}
 </head>
 <body>
 <header class="band top"><div class="wrap">
-  <h1>레기온 TD 2 웨이브 가이드</h1>
+  <h1>레기온 TD 2 웨이브 가이드 <span class="ver">v2026.11.29 21:07</span></h1>
+  <p class="verline">업데이트 2026.11.29 21:07 (한국 시간) · 게임 데이터 26.11 공식 가이드 · 상성 배율 게임 내 F11 표</p>
   <p>웨이브를 고르면 몬스터와 추천 타입이 나와요. ← → 키로도 넘길 수 있어요.</p>
   <div class="waves" id="waves" role="toolbar" aria-label="웨이브 선택"></div>
 </div></header>
@@ -153,19 +157,25 @@ footer{font-size:13px;color:var(--mute)}
   <section class="rules" aria-labelledby="rulesT">
     <h3 id="rulesT">계산 기준</h3>
     <p class="leg"><span>▲ 상성 좋은 유닛 수</span><span>● 보통</span><span>▼ 나쁨</span></p>
+    <div class="scroll"><table class="mt"><caption>상성 배율 (게임 내 F11 표)</caption><thead><tr><th>공격 \ 방어</th><th>신속</th><th>자연</th><th>요새</th><th>비전</th><th>비물질</th></tr></thead><tbody id="multT"></tbody></table></div>
     <dl>
+      <dt>상성</dt><dd>위 배율이 +10% 이상이면 <b>좋음</b>, −10% 이하면 <b>나쁨</b>, 그 사이(마법→요새 +5% 등)는 <b>보통</b>으로 쳐요.</dd>
       <dt>딜</dt><dd>내 유닛 공격 타입 vs 웨이브 방어 타입. 유닛마다 좋음 +1, 보통 0, 나쁨 −1로 매겨 <b>덱 전체 평균</b>을 내요. 덱이 다 같이 딜을 넣기 때문이에요.</dd>
       <dt>탱</dt><dd>웨이브 공격 타입 vs 내 유닛 방어 타입. 앞줄에 설 유닛만 있으면 되므로 <b>필요한 앞줄 탱커 수</b>와 비교해요.<br>
         필요한 탱커는 웨이브 총 초당 피해로 정해요: 300 미만 <b>1마리</b>(1~7웨이브), 300~1,000 <b>2마리</b>(8~13웨이브), 1,000 이상 <b>3마리</b>(14~21웨이브). 덱이 그보다 작으면 덱 크기까지만 요구해요.<br>
         ▲가 필요한 수 이상이면 <b>충분</b>, ▲와 ●를 합쳐 채우면 <b>버팀</b>, 모자라면 <b>부족</b>.</dd>
-      <dt>가치</dt><dd>덱 가치는 유닛 비용을 업그레이드 경로대로 더한 추정치예요. 웨이브 카드에 게임의 추천 가치를 넣은 웨이브만 판정에 반영해요. 90% 미만 <b>부족</b>, 90~110% <b>적정</b>, 110% 초과 <b>여유</b>.</dd>
+      <dt>전력</dt><dd>공식 가이드의 유닛 체력·초당 피해로 계산해요.<br>
+        <b>처치 시간</b> = 웨이브 총 체력(보스 포함) ÷ 내 덱 초당 피해 합(유닛마다 상성 배율 적용)<br>
+        <b>버팀 시간</b> = 내 덱 체력 합(웨이브 공격의 상성 배율 적용) ÷ 웨이브 총 초당 피해<br>
+        <b>전력비</b> = 버팀 시간 ÷ 처치 시간. 1보다 크면 웨이브보다 오래 버티는 쪽이에요. 직접 입력한 유닛은 능력치가 없어 빠져요.</dd>
+      <dt>가치</dt><dd>덱 가치는 공식 가이드의 유닛 가치(업그레이드까지 쓴 총 골드)를 더한 값이에요. 웨이브 카드에 게임의 추천 가치를 넣은 웨이브만 판정에 반영해요. 90% 미만 <b>부족</b>, 90~110% <b>적정</b>, 110% 초과 <b>여유</b>.</dd>
     </dl>
     <ul class="verdicts">
-      <li><i class="sw x"></i><b>위험</b> 셋 중 하나라도 해당: 탱 부족 · 딜 평균 −0.25 이하(나쁨이 좋음보다 덱의 1/4 이상 많음) · 가치 부족</li>
-      <li><i class="sw g"></i><b>유리</b> 탱 충분하고 딜 평균 +0.25 이상, 또는 탱 버팀이고 딜 평균 +0.5 이상. 추천 가치를 넣었다면 100% 이상일 때만</li>
+      <li><i class="sw x"></i><b>위험</b> 하나라도 해당: 전력비 0.5 미만 · 탱 부족 · 딜 평균 −0.25 이하(나쁨이 좋음보다 덱의 1/4 이상 많음) · 가치 부족. 단, 전력비가 2 이상이면 탱·딜 상성 때문인 위험은 보통으로 완화</li>
+      <li><i class="sw g"></i><b>유리</b> 탱 충분하고 딜 평균 +0.25 이상, 또는 탱 버팀이고 딜 평균 +0.5 이상. 전력비 1 이상, 추천 가치를 넣었다면 100% 이상일 때만</li>
       <li><i class="sw m"></i><b>보통</b> 위험도 유리도 아닌 경우</li>
     </ul>
-    <p class="note">경계값(−0.25, +0.25, +0.5, 300, 1,000, 90%)은 웨이브 데이터를 보고 정한 기준이고, 게임 공식 수치가 아니에요. 용병·배치·특수 능력은 반영하지 않아요.</p>
+    <p class="note">경계값(−0.25, +0.25, +0.5, 300, 1,000, 전력비 0.5·1·2, 90%)은 웨이브 데이터와 실제 플레이 결과를 보고 정한 기준이고, 게임 공식 수치가 아니에요. 전력비는 모든 유닛이 처음부터 끝까지 동시에 싸운다고 가정한 대략적인 값이에요. 용병·배치·특수 능력(회복, 소환, 광역 등)은 반영하지 않아요.</p>
   </section>
 </div></section>
 </main>
@@ -199,27 +209,33 @@ const W=[
 [20,"마카베우스","보스",1,300,250,2256,54350,"마법","요새","보스 유닛, 포식"],
 [21,"군단 군주 (+ 군단 왕)","최종 보스",9,360,100,372,7620,"순수","비물질","포식"]
 ].map(r=>({n:r[0],name:r[1],kind:r[2],cnt:r[3],gold:r[4],rng:r[5],dps:r[6],hp:r[7],atk:r[8],def:r[9],abil:r[10]}));
+// 미니보스·최종 보스 능력치 (공식 유닛 페이지, 초당 피해 = 공격력 × 공격 속도)
+W[4].boss={name:"전갈 왕",hp:1360,dps:58};W[14].boss={name:"거대 쿼드라푸스",hp:8440,dps:464};W[20].boss={name:"군단 왕",hp:30480,dps:1489};
+const regN=w=>w.cnt-(w.boss?1:0),wHP=w=>regN(w)*w.hp+(w.boss?w.boss.hp:0),wDPS=w=>regN(w)*w.dps+(w.boss?w.boss.dps:0);
 const TA={P:"관통",I:"충격",M:"마법",U:"순수"},TD={F:"요새",A:"비전",N:"자연",S:"신속",X:"비물질"};
 const LEG=[
-["아틀란티안","Atlantean",`폴리워그|Pollywog|T1|15|MS;데빌피시|Devilfish|T1U|80|MS;세라핀|Seraphin|T1U|80|MS;앵글러|Angler|T2|40|PF;현상금 사냥꾼|Bounty Hunter|T2U|125|PF;킹핀|Kingpin|T2UU|250|PF;바다뱀|Sea Serpent|T3|90|PS;딥코일러|Deepcoiler|T3U|185|PS;그랄|Grarl|T4|145|IN;바다 기사|Ocean Templar|T4U|250|IN;킹 클로|King Claw|T4U|275|IN;심연의 여사제|Priestess Of The Abyss|T5|190|MA;아제리아|Azeria|T5U|350|MA;알주머니|Eggsack|T6|275|IN;히드라|Hydra|T6U|420|IN`],
-["디바인","Divine",`사슬 주먹|Chained Fist|T1|20|IF;맹세파괴자|Oathbreaker|T1U|75|IF;맹세파괴자 최종형|Oathbreaker Final Form|T1UU|200|IF;황금 방패병|Golden Buckler|T2|50|IN;근위병|Royal Guard|T2U|135|IN;신성한 군마|Sacred Steed|T3|80|MA;페가수스|Pegasus|T3U|190|MA;정예 궁수|Elite Archer|T4|145|PA;삼위 궁수|Trinity Archer|T4U|265|PA;빛나는 후광|Radiant Halo|T5|200|UF;정의의 아크|Arc Of Justice|T5U|345|UF;신성 복수자|Holy Avenger|T6|270|IS;소버린|Sovereign|T6U|430|IS`],
-["엘리멘트","Element",`프로톤|Proton|T1|20|UX;아톰|Atom|T1U|70|UX;뉴클리어스|Nucleus|T1UU|175|UX;물의 정령|Aqua Spirit|T2|50|PA;로그 웨이브|Rogue Wave|T2U|115|PA;불의 정령|Fire Elemental|T2U|140|MA;윈드호크|Windhawk|T3|85|IN;바이올렛|Violet|T3U|180|IN;진흙인간|Mudman|T4|140|IF;골렘|Golem|T4U|265|IF;제자|Disciple|T5|195|PS;스타콜러|Starcaller|T5U|335|PS;불의 군주|Fire Lord|T6|275|MS;페닉스|Fenix|T6U|430|MS`],
-["포세이큰","Forsaken",`해골 전사|Bone Warrior|T1|15|IS;불 궁수|Fire Archer|T1U|65|PS;어둠 마법사|Dark Mage|T1U|80|MS;본 크러셔|Bone Crusher|T1U|95|IF;가고일|Gargoyle|T2|40|MA;그린 데빌|Green Devil|T2U|120|MA;문지기|Gateguard|T3|100|IF;하빈저|Harbinger|T3U|190|IF;도살자|Butcher|T4|150|IN;주방장|Head Chef|T4U|265|IN;나이트메어|Nightmare|T5|185|PS;도플갱어|Doppelganger|T5U|340|PS;죽음의 군주|Lord Of Death|T6|265|MA;하데스|Hades|T6U|410|MA`],
-["그로브","Grove",`버즈|Buzz|T1|20|PN;콘소트|Consort|T1U|85|PN;레인저|Ranger|T2|55|PS;다프네|Daphne|T2U|125|PS;와일슈룸|Wileshroom|T3|95|IA;캐노피|Canopie|T3U|180|IA;허니플라워|Honeyflower|T4|130|MN;데스캡|Deathcap|T4U|265|MN;앤틀러|Antler|T5|200|IN;화이트메인|Whitemane|T5U|355|IN;바나나 벙크|Banana Bunk|T6|280|PF;바나나 헤이븐|Banana Haven|T6U|420|PF`],
-["메크","Mech",`피위|Peewee|T1|25|PA;베테랑|Veteran|T1U|90|PA;바주카|Bazooka|T2|45|IS;제우스|Zeus|T2U|130|IS;파이로|Pyro|T2U|175|MF;템페스트|Tempest|T3|90|PF;리바이어선|Leviathan|T3U|190|PF;APS|APS|T4|150|PF;MPS|MPS|T4U|250|PF;버서커|Berserker|T5|190|PS;페이탈라이저|Fatalizer|T5U|355|PS;밀레니엄|Millennium|T6|290|IA;둠스데이 머신|Doomsday Machine|T6U|425|IA`],
-["노마드","Nomad",`약탈자|Looter|T1|10|IS;팩랫|Pack Rat|T1U|65|IS;하피|Harpy|T2|35|PN;하늘 여왕|Sky Queen|T2U|165|PN;와르그|Warg|T3|85|PN;암사자|Lioness|T3U|175|PN;알파 메일|Alpha Male|T3U|200|PN;사막 순례자|Desert Pilgrim|T4|135|MF;잃어버린 족장|Lost Chieftain|T4U|255|MF;모래 오소리|Sand Badger|T5|195|IA;강철 비늘|Iron Scales|T5U|335|IA;거대 멧돼지|Great Boar|T6|270|PF;붉은 눈|Red Eyes|T6U|420|PF`],
-["슈라인","Shrine",`가면 정령|Masked Spirit|T1|25|PS;거짓 처녀|False Maiden|T1U|70|PS;헬 레이저|Hell Raiser|T1UU|120|PS;네코마타|Nekomata|T2|60|PA;잠입자|Infiltrator|T3|80|MS;오키드|Orchid|T3U|200|MS;영원한 방랑자|Eternal Wanderer|T4|125|IF;사무라이 혼|Samurai Soul|T4U|275|IF;요조라|Yozora|T5|190|US;아크테어|Arctaire|T5U|360|US;영혼의 문|Soul Gate|T6|260|IN;지옥의 문|Hell Gate|T6U|420|IN`],
-["마스터마인드 전용·기타","Mastermind / other",`새싹|Seedling|T1|15|MN;클로로픽시|Chloropixie|T1U|85|MN;사쿠라|Sakura|T1UU|150|MN;슬라임 유충|Slime Larva|T2|50|IA;슬라임 세이렌|Slime Siren|T2U|125|IA;해룡|Seadragon|T3|95|MN;라이프바인더|Lifebinder|T3U|195|MN;저주받은 관|Cursed Casket|T4|130|PA;고통의 우리|Cage Of Pain|T4U|100|PA;아이언 메이든|Iron Maiden|T4UU|100|PA;개틀링 건|Gatling Gun|T5|190|PF;벌컨 캐논|Vulcan Cannon|T5U|340|PF;그림자 무희|Shadow Dancer|T6|270|PF;공포의 기사|Dread Knight|T6U|415|PF;고블린 헬기|Goblin Copter|T1|20|IF;회전익기|Whirlybird|T1U|100|IF;하울러|Howler|T2|35|PN;선팽|Sunfang|T2U|160|PN;균열 상인|Rift Trader|T2|55|IS;균열 남작|Rift Baron|T2|130|IS;트렌트|Treant|T3|100|IF;생명의 나무|Tree Of Life|T3U|195|IF;지식의 나무|Tree Of Knowledge|T3U|180|IF;드워프 은행가|Dwarf Banker|T3|95|IN;거물|Big Wig|T3U|185|IN;해적 해골|Pirate Skeleton|T3|80|PS;유령 악당|Spectral Scallywag|T3U|190|PS;스크래피|Scrappy|T3|90|IS;슈퍼 스크래피|Super Scrappy|T3U|190|IS;파이라|Pyra|T3|90|MN;해방된 파이라|Unleashed Pyra|T3|175|MN;게 흑마법사|Crab Warlock|T4|140|MS;크래보맨서|Crabomancer|T4U|260|MS;워프 윙|Warp Wing|T4|145|UA;공허 만타|Void Manta|T4U|270|UA;핍스퀵|Pipsqueak|T4|155|MS;루메리안|Lumerian|T4U|260|MS;펄스봇|Pulsebot|T5|185|IF;스카이봇|Skybot|T5U|355|IF;기어가는 투석기|Crawling Catapult|T6|265|IF;방랑 트레뷰셋|Wandering Trebuchet|T6U|425|IF;미스터 브루팟|Mr Brewpot|T6|285|IF;닥터 브루팟|Dr Brewpot|T6U|415|IF`]
-].map(([ko,en,s])=>({ko,en,units:s.split(";").map(x=>{const [k,e,t,c,ty]=x.split("|");return {ko:k,en:e,tier:t,cost:+c,atk:TA[ty[0]],def:TD[ty[1]],leg:ko}})}));
+["아틀란티안","Atlantean",`폴리워그|Pollywog|T1|15|MS|15|350|9|80;데빌피시|Devilfish|T1U|80|MS|95|100|34|1080;세라핀|Seraphin|T1U|80|MS|95|350|61|660;앵글러|Angler|T2|40|PF|40|125|12|360;현상금 사냥꾼|Bounty Hunter|T2U|125|PF|165|100|70|1750;킹핀|Kingpin|T2UU|250|PF|415|100|169|4300;바다뱀|Sea Serpent|T3|90|PS|90|100|67|750;딥코일러|Deepcoiler|T3U|185|PS|275|100|207|2290;그랄|Grarl|T4|145|IN|145|100|52|1340;바다 기사|Ocean Templar|T4U|250|IN|395|100|123|3600;킹 클로|King Claw|T4U|275|IN|420|100|99|4360;심연의 여사제|Priestess Of The Abyss|T5|190|MA|190|600|23|1000;아제리아|Azeria|T5U|350|MA|540|600|65|3100;알주머니|Eggsack|T6|275|IN|275|100|0|2400;히드라|Hydra|T6U|420|IN|695|100|107|2070`],
+["디바인","Divine",`사슬 주먹|Chained Fist|T1|20|IF|20|100|7|220;맹세파괴자|Oathbreaker|T1U|75|IF|95|100|24|1090;맹세파괴자 최종형|Oathbreaker Final Form|T1UU|200|IF|295|100|72|2650;황금 방패병|Golden Buckler|T2|50|IN|50|100|16|600;근위병|Royal Guard|T2U|135|IN|185|100|57|1770;신성한 군마|Sacred Steed|T3|80|MA|80|100|28|760;페가수스|Pegasus|T3U|190|MA|270|100|92|2560;정예 궁수|Elite Archer|T4|145|PA|145|450|26|900;삼위 궁수|Trinity Archer|T4U|265|PA|410|450|61|2530;빛나는 후광|Radiant Halo|T5|200|UF|200|650|51|1200;정의의 아크|Arc Of Justice|T5U|345|UF|545|650|137|3250;신성 복수자|Holy Avenger|T6|270|IS|270|100|95|2550;소버린|Sovereign|T6U|430|IS|700|100|237|6500`],
+["엘리멘트","Element",`프로톤|Proton|T1|20|UX|20|300|12|120;아톰|Atom|T1U|70|UX|90|300|46|640;뉴클리어스|Nucleus|T1UU|175|UX|265|500|46|1880;물의 정령|Aqua Spirit|T2|50|PA|50|400|13|370;로그 웨이브|Rogue Wave|T2U|115|PA|165|400|36|1200;불의 정령|Fire Elemental|T2U|140|MA|190|400|46|1400;윈드호크|Windhawk|T3|85|IN|85|100|43|770;바이올렛|Violet|T3U|180|IN|265|100|69|2400;진흙인간|Mudman|T4|140|IF|140|100|39|1330;골렘|Golem|T4U|265|IF|405|100|114|3810;제자|Disciple|T5|195|PS|195|500|59|1150;스타콜러|Starcaller|T5U|335|PS|530|500|112|2850;불의 군주|Fire Lord|T6|275|MS|275|200|138|2000;페닉스|Fenix|T6U|430|MS|705|200|343|4970`],
+["포세이큰","Forsaken",`해골 전사|Bone Warrior|T1|15|IS|15|100|4|130;불 궁수|Fire Archer|T1U|65|PS|80|550|28|450;어둠 마법사|Dark Mage|T1U|80|MS|95|600|29|500;본 크러셔|Bone Crusher|T1U|95|IF|110|100|36|1090;가고일|Gargoyle|T2|40|MA|40|100|15|310;그린 데빌|Green Devil|T2U|120|MA|160|100|61|1210;문지기|Gateguard|T3|100|IF|100|100|25|590;하빈저|Harbinger|T3U|190|IF|290|100|74|1710;도살자|Butcher|T4|150|IN|150|100|51|1340;주방장|Head Chef|T4U|265|IN|415|100|140|3750;나이트메어|Nightmare|T5|185|PS|185|100|132|1180;도플갱어|Doppelganger|T5U|340|PS|525|100|266|3330;죽음의 군주|Lord Of Death|T6|265|MA|265|500|59|1240;하데스|Hades|T6U|410|MA|675|500|148|3100`],
+["그로브","Grove",`버즈|Buzz|T1|20|PN|20|100|10|150;콘소트|Consort|T1U|85|PN|105|100|50|900;레인저|Ranger|T2|55|PS|55|700|32|330;다프네|Daphne|T2U|125|PS|180|700|96|1080;와일슈룸|Wileshroom|T3|95|IA|95|100|46|1450;캐노피|Canopie|T3U|180|IA|275|100|132|4150;허니플라워|Honeyflower|T4|130|MN|130|100|8|1420;데스캡|Deathcap|T4U|265|MN|395|100|32|4280;앤틀러|Antler|T5|200|IN|200|100|65|2350;화이트메인|Whitemane|T5U|355|IN|555|100|124|4470;바나나 벙크|Banana Bunk|T6|280|PF|280|200|79|3090;바나나 헤이븐|Banana Haven|T6U|420|PF|700|200|70|7740`],
+["메크","Mech",`피위|Peewee|T1|25|PA|25|100|8|260;베테랑|Veteran|T1U|90|PA|115|100|37|1340;바주카|Bazooka|T2|45|IS|45|600|27|300;제우스|Zeus|T2U|130|IS|175|800|53|940;파이로|Pyro|T2U|175|MF|220|300|50|1550;템페스트|Tempest|T3|90|PF|90|300|32|770;리바이어선|Leviathan|T3U|190|PF|280|300|70|1700;APS|APS|T4|150|PF|150|400|53|900;MPS|MPS|T4U|250|PF|400|400|141|2400;버서커|Berserker|T5|190|PS|190|100|53|1870;페이탈라이저|Fatalizer|T5U|355|PS|545|100|151|5260;밀레니엄|Millennium|T6|290|IA|290|550|168|2010;둠스데이 머신|Doomsday Machine|T6U|425|IA|715|550|412|4900`],
+["노마드","Nomad",`약탈자|Looter|T1|10|IS|10|100|7|80;팩랫|Pack Rat|T1U|65|IS|75|100|46|660;하피|Harpy|T2|35|PN|35|450|16|200;하늘 여왕|Sky Queen|T2U|165|PN|200|450|95|1250;와르그|Warg|T3|85|PN|85|100|33|960;암사자|Lioness|T3U|175|PN|260|100|103|2250;알파 메일|Alpha Male|T3U|200|PN|285|100|111|2700;사막 순례자|Desert Pilgrim|T4|135|MF|135|350|51|870;잃어버린 족장|Lost Chieftain|T4U|255|MF|390|350|175|2350;모래 오소리|Sand Badger|T5|195|IA|195|100|58|2460;강철 비늘|Iron Scales|T5U|335|IA|530|100|157|6620;거대 멧돼지|Great Boar|T6|270|PF|270|100|64|3190;붉은 눈|Red Eyes|T6U|420|PF|690|100|162|8070`],
+["슈라인","Shrine",`가면 정령|Masked Spirit|T1|25|PS|25|600|8|130;거짓 처녀|False Maiden|T1U|70|PS|95|600|29|670;헬 레이저|Hell Raiser|T1UU|120|PS|215|600|56|1500;네코마타|Nekomata|T2|60|PA|60|100|29|600;잠입자|Infiltrator|T3|80|MS|80|100|42|710;오키드|Orchid|T3U|200|MS|280|100|147|2460;영원한 방랑자|Eternal Wanderer|T4|125|IF|125|100|32|750;사무라이 혼|Samurai Soul|T4U|275|IF|400|100|107|2500;요조라|Yozora|T5|190|US|190|100|54|1480;아크테어|Arctaire|T5U|360|US|550|100|154|4240;영혼의 문|Soul Gate|T6|260|IN|260|100|0|2000;지옥의 문|Hell Gate|T6U|420|IN|680|100|0|5200`],
+["마스터마인드 전용·기타","Mastermind / other",`새싹|Seedling|T1|15|MN|15|100|1|100;클로로픽시|Chloropixie|T1U|85|MN|100|400|59|570;사쿠라|Sakura|T1UU|150|MN|250|400|117|1400;슬라임 유충|Slime Larva|T2|50|IA|50|100|23|460;슬라임 세이렌|Slime Siren|T2U|125|IA|175|100|67|1170;해룡|Seadragon|T3|95|MN|95|450|34|830;라이프바인더|Lifebinder|T3U|195|MN|290|450|101|2530;저주받은 관|Cursed Casket|T4|130|PA|130|100|15|1400;고통의 우리|Cage Of Pain|T4U|100|PA|230|100|27|2480;아이언 메이든|Iron Maiden|T4UU|100|PA|330|100|38|3530;개틀링 건|Gatling Gun|T5|190|PF|190|800|121|950;벌컨 캐논|Vulcan Cannon|T5U|340|PF|530|800|333|2650;그림자 무희|Shadow Dancer|T6|270|PF|270|100|106|2350;공포의 기사|Dread Knight|T6U|415|PF|685|100|261|5950;고블린 헬기|Goblin Copter|T1|20|IF|20|500|12|120;회전익기|Whirlybird|T1U|100|IF|120|500|43|900;하울러|Howler|T2|35|PN|35|100|15|350;선팽|Sunfang|T2U|160|PN|195|100|83|1990;균열 상인|Rift Trader|T2|55|IS|55|450|37|360;균열 남작|Rift Baron|T2U|130|IS|185|450|117|1210;트렌트|Treant|T3|100|IF|100|100|42|940;생명의 나무|Tree Of Life|T3U|195|IF|295|100|103|2400;지식의 나무|Tree Of Knowledge|T3U|180|IF|280|100|91|2330;드워프 은행가|Dwarf Banker|T3|95|IN|95|500|57|600;거물|Big Wig|T3U|185|IN|280|500|164|1730;해적 해골|Pirate Skeleton|T3|80|PS|80|100|26|760;유령 악당|Spectral Scallywag|T3U|190|PS|270|100|100|2400;스크래피|Scrappy|T3|90|IS|90|650|60|580;슈퍼 스크래피|Super Scrappy|T3U|190|IS|280|650|181|1800;파이라|Pyra|T3|90|MN|90|550|40|590;해방된 파이라|Unleashed Pyra|T3U|175|MN|265|550|115|1740;게 흑마법사|Crab Warlock|T4|140|MS|140|450|37|650;크래보맨서|Crabomancer|T4U|260|MS|400|450|105|1860;워프 윙|Warp Wing|T4|145|UA|145|550|68|870;공허 만타|Void Manta|T4U|270|UA|415|550|190|2480;핍스퀵|Pipsqueak|T4|155|MS|155|550|88|1070;루메리안|Lumerian|T4U|260|MS|415|550|189|2000;펄스봇|Pulsebot|T5|185|IF|185|100|59|1860;스카이봇|Skybot|T5U|355|IF|540|100|166|5370;기어가는 투석기|Crawling Catapult|T6|265|IF|265|700|115|1800;방랑 트레뷰셋|Wandering Trebuchet|T6U|425|IF|690|700|295|4630;미스터 브루팟|Mr Brewpot|T6|285|IF|285|100|99|2700;닥터 브루팟|Dr Brewpot|T6U|415|IF|700|100|244|6630`]
+].map(([ko,en,s])=>({ko,en,units:s.split(";").map(x=>{const [k,e,t,c,ty,v,r,d,h]=x.split("|");return {ko:k,en:e,tier:t,cost:+c,atk:TA[ty[0]],def:TD[ty[1]],leg:ko,oval:+v||0,rng:+r||0,dps:+d||0,hp:+h||0}})}));
 // 업그레이드 경로: 같은 종족·같은 등급 숫자에서 바로 앞의 기본(T#) → T#U, 바로 앞의 T#U → T#UU
 for(const L of LEG){const base={},up={};for(const u of L.units){const m=u.tier.match(/^T(\d)(U*)/),n=m[1],k=m[2].length;u.key=L.ko+"|"+u.en;u.ups=[];
-  const from=k===0?null:k===1?base[n]:up[n];if(from)from.ups.push(u);u.val=u.cost+(from?from.val:0);if(k===0)base[n]=u;if(k===1)up[n]=u}}
+  const from=k===0?null:k===1?base[n]:up[n];if(from)from.ups.push(u);u.val=u.oval||u.cost+(from?from.val:0);if(k===0)base[n]=u;if(k===1)up[n]=u}}
 const ALLU=LEG.flatMap(l=>l.units);
 const unitOf=d=>d.key?ALLU.find(u=>u.key===d.key):ALLU.find(u=>u.ko===d.name&&u.atk===d.atk&&u.def===d.def);
 const toDeck=u=>({name:u.ko,atk:u.atk,def:u.def,key:u.key});
 let openUp=-1;
 const ATKS=["관통","충격","마법","순수"],DEFS=["요새","비전","자연","신속","비물질"];
-const M={관통:{요새:-1,비전:1,자연:-1,신속:1,비물질:0},충격:{요새:1,비전:1,자연:-1,신속:-1,비물질:0},마법:{요새:1,비전:-1,자연:1,신속:0,비물질:0},순수:{요새:0,비전:0,자연:0,신속:0,비물질:0}};
+// 상성 배율: 게임 내 F11 "공격 & 방어 종류" 표 (2026-11-29 확인)
+const MULT={충격:{신속:-0.20,자연:-0.10,요새:0.15,비전:0.15,비물질:0},관통:{신속:0.20,자연:-0.15,요새:-0.20,비전:0.15,비물질:0},마법:{신속:0,자연:0.25,요새:0.05,비전:-0.25,비물질:0},순수:{신속:0,자연:0,요새:0,비전:0,비물질:0}};
+// 좋음/나쁨 구분: ±10% 이상이면 좋음/나쁨, 그보다 작으면 보통
+const M={};for(const a in MULT){M[a]={};for(const d in MULT[a]){const x=MULT[a][d];M[a][d]=x>=0.1?1:x<=-0.1?-1:0}}
 const recAtk=d=>{const a=ATKS.filter(x=>M[x][d]>0);return a.length?a.join(", "):"무관"};
 const recDef=a=>{const d=DEFS.filter(x=>M[a][x]<0);return d.length?d.join(", "):"무관"};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -239,7 +255,16 @@ $("uAtk").innerHTML=ATKS.map(a=>`<option>${a}</option>`).join("");
 $("uDef").innerHTML=DEFS.map(d=>`<option>${d}</option>`).join("");
 $("waves").innerHTML=W.map(w=>`<button type="button" data-n="${w.n}" class="${boss(w)?"boss":""}" aria-label="${w.n}웨이브 ${esc(w.name)}">${w.n}</button>`).join("");
 
-const tanksNeeded=w=>{const d=w.dps*w.cnt;return d<300?1:d<1000?2:3};
+const tanksNeeded=w=>{const d=wDPS(w);return d<300?1:d<1000?2:3};
+// 전투 계산: 내 덱 초당 피해(상성 반영)로 웨이브 총 체력을 깎는 시간 vs 웨이브 초당 피해로 내 덱 총 체력(상성 반영)을 깎는 시간
+function power(w){
+  let dps=0,ehp=0,k=0,unk=0;
+  for(const d of units){const u=unitOf(d);if(!u||!u.hp){unk++;continue}k++;
+    dps+=u.dps*(1+MULT[u.atk][w.def]);ehp+=u.hp/(1+MULT[w.atk][u.def])}
+  if(!k)return null;
+  const tKill=dps>0?wHP(w)/dps:Infinity,tLose=ehp/wDPS(w),ratio=tLose/tKill;
+  return {dps,ehp,tKill,tLose,ratio,unk,k};
+}
 function judge(w){
   if(!units.length)return null;
   const cnt=f=>{const v=units.map(f);return {g:v.filter(x=>x>0).length,m:v.filter(x=>x===0).length,b:v.filter(x=>x<0).length,avg:v.reduce((a,b)=>a+b,0)/v.length}};
@@ -249,10 +274,14 @@ function judge(w){
   const need=Math.min(n,tanksNeeded(w)),tank=dfn.g>=need?1:dfn.g+dfn.m>=need?0:-1;
   // 딜: 덱 전체가 같이 넣으므로 평균으로 판정
   let c=off.avg<=-0.25||tank<0?"x":(tank>0&&off.avg>=0.25)||(tank===0&&off.avg>=0.5)?"g":"m";
+  // 전투 계산: 전력비(버티는 시간 ÷ 처치 시간) 0.5 미만 위험, 1 미만이면 최대 보통, 2 이상이면 상성 위험을 보통으로 완화
+  const pw=power(w);
+  if(pw){if(pw.ratio<0.5)c="x";else if(pw.ratio<1){if(c==="g")c="m"}else if(pw.ratio>=2&&c==="x")c="m"}
   // 가치: 게임 추천 가치를 입력한 웨이브만, 90% 미만이면 위험, 상성 유리여도 적정 미만이면 보통으로
   const vs=valueState(w);if(vs){if(vs.s==="x")c="x";else if(c==="g"&&vs.p<100)c="m"}
-  return {off,dfn,n,c,tank,need,vs,t:{g:"유리",m:"보통",x:"위험"}[c]};
+  return {off,dfn,n,c,tank,need,vs,pw,t:{g:"유리",m:"보통",x:"위험"}[c]};
 }
+const fx=r=>r>=10?Math.round(r):r>=1?r.toFixed(1):r.toFixed(2),sec=t=>isFinite(t)?(t>=600?"10분+":Math.round(t)+"초"):"–";
 const line=(k,o,n)=>`${k} 좋음 ${o.g} · 보통 ${o.m} · 나쁨 ${o.b}`;
 const short=(k,o)=>`${k} ▲${o.g} ●${o.m} ▼${o.b}`;
 
@@ -269,7 +298,7 @@ const TIPS={
 10:"체력 10,000짜리 보스 1마리예요. 탱커를 여러 겹으로 세워 시간을 벌고, 단일 대상 딜을 최대한 모으세요.",
 11:"원거리 관통 공격이에요. 요새·자연 방어 탱커를 앞에 두고, 신속·비전 방어 딜러는 뒤쪽 깊이 두세요.",
 12:"관통 공격에 물량이 크게 늘어요. 신속·비전 방어 딜러는 반드시 탱커 뒤에 숨기고, 관통 딜을 최대한 늘리세요.",
-13:"체력 3,500짜리 6마리예요. 단일 딜이 강한 유닛이 유리하고, 요새 방어라 충격·마법 딜이 잘 들어가요.",
+13:"체력 3,500짜리 6마리예요. 단일 딜이 강한 유닛이 유리하고, 요새 방어라 충격 딜이 잘 들어가요(+15%). 관통은 −20%로 크게 덜 들어가요.",
 14:"마법 공격이라 비전 방어 탱커가 가장 잘 버텨요. 비전이 아닌 딜러는 뒤로 빼 두세요.",
 15:"거대 쿼드라푸스(미니보스)가 섞인 원거리 마법 웨이브예요. 비전 방어 탱커를 앞에 두고 미니보스에 딜을 모으세요.",
 16:"18마리 스웜 웨이브예요. 광역 공격 유닛이 몬스터와 함께 상대가 보낸 비싼 용병까지 잡는 데 도움이 돼요.",
@@ -312,14 +341,14 @@ function renderCard(){
       <div class="stat"><b>${fmt(w.dps)}</b><span>초당 피해</span></div>
       <div class="stat"><b>${w.rng>=400?"원거리 ":""}${w.rng}</b><span>사거리</span></div>
       <div class="stat"><b>${w.gold}</b><span>총 보상</span></div>
-      <div class="stat"><b>${fmt(w.hp*w.cnt)}</b><span>웨이브 총 체력</span></div>
-      <div class="stat"><b>${fmt(w.dps*w.cnt)}</b><span>웨이브 총 초당 피해</span></div>
-      <div class="stat"><b>${cur>1?(()=>{const p=W[cur-2],r=w.hp*w.cnt/(p.hp*p.cnt);return (r>=1?"+":"")+Math.round((r-1)*100)+"%"})():"–"}</b><span>총 체력 (직전 웨이브 대비)</span></div>
+      <div class="stat"><b>${fmt(wHP(w))}</b><span>웨이브 총 체력${w.boss?" (보스 포함)":""}</span></div>
+      <div class="stat"><b>${fmt(wDPS(w))}</b><span>웨이브 총 초당 피해${w.boss?" (보스 포함)":""}</span></div>
+      <div class="stat"><b>${cur>1?(()=>{const p=W[cur-2],r=wHP(w)/wHP(p);return (r>=1?"+":"")+Math.round((r-1)*100)+"%"})():"–"}</b><span>총 체력 (직전 웨이브 대비)</span></div>
     </div></div>
   <div class="rec">
     <div><div class="k">딜러 · 추천 공격 타입</div><div class="v">${recAtk(w.def)}</div></div>
     <div><div class="k">탱커 · 추천 방어 타입</div><div class="v">${recDef(w.atk)}</div></div>
-    <div class="mine">${j?`내 덱 ${j.n}마리: <b>${j.t}</b><br>${line("딜",j.off)}<br>${line("탱",j.dfn)}<br>필요한 앞줄 탱커 ${j.need}마리 · ${j.tank>0?"충분":j.tank===0?"보통 상성으로 버팀":"부족"}`:"내 덱에 유닛을 넣으면 여기서 유불리가 보여요."}</div>
+    <div class="mine">${j?`내 덱 ${j.n}마리: <b>${j.t}</b><br>${line("딜",j.off)}<br>${line("탱",j.dfn)}<br>필요한 앞줄 탱커 ${j.need}마리 · ${j.tank>0?"충분":j.tank===0?"보통 상성으로 버팀":"부족"}${j.pw?`<br>전력비 <b>×${fx(j.pw.ratio)}</b> · 처치 ${sec(j.pw.tKill)} / 버팀 ${sec(j.pw.tLose)}<br><small>내 덱 초당 피해 ${fmt(Math.round(j.pw.dps))}(상성 반영) · 웨이브 ${fmt(wDPS(w))}${j.pw.unk?` · 능력치 없는 ${j.pw.unk}마리 제외`:""}</small>`:""}`:"내 덱에 유닛을 넣으면 여기서 유불리가 보여요."}</div>
     <div class="mine">${(()=>{const {v,unk}=deckValue();return `덱 가치(추정) <b>${fmt(v)}골드</b>${unk?` <small>· 직접 입력 ${unk}마리 제외</small>`:""}`})()}
       <label class="recin">게임에 나온 ${w.n}웨이브 추천 가치<input id="recVal" inputmode="numeric" placeholder="예: 250" value="${rec[w.n]?esc(rec[w.n]):""}"></label>
       ${j&&j.vs?`<span>추천 대비 <b>${j.vs.p}%</b> · ${j.vs.t}</span>`:`<span class="k">입력하면 가치가 부족한지 판정에 반영돼요.</span>`}</div>
@@ -341,7 +370,7 @@ function renderDeck(){
   $("sampleNote").textContent=isSample?"지금은 예시 유닛 3개가 들어 있어요. 내 유닛을 추가하면 예시는 사라져요.":"";
   if(!units.length){$("board").innerHTML=`<div class="empty">아직 유닛이 없어요. 위에서 공격·방어 타입을 골라 추가해 보세요.</div>`;return}
   $("board").innerHTML=`<div class="board">${W.map(w=>{const j=judge(w);return `<button type="button" class="cell ${j.c} ${w.n===cur?"sel":""}" data-n="${w.n}">
-    <b><span>${w.n}웨이브</span><span class="r">${j.t}</span></b>${esc(w.name)}<small>${short("딜",j.off)}</small><small>${short("탱",j.dfn)}</small>${j.vs?`<small>가치 ${j.vs.p}% · ${j.vs.t}</small>`:""}</button>`}).join("")}</div>`;
+    <b><span>${w.n}웨이브</span><span class="r">${j.t}</span></b>${esc(w.name)}<small>${short("딜",j.off)}</small><small>${short("탱",j.dfn)}</small>${j.pw?`<small>전력 ×${fx(j.pw.ratio)}</small>`:""}${j.vs?`<small>가치 ${j.vs.p}% · ${j.vs.t}</small>`:""}</button>`}).join("")}</div>`;
 }
 function go(n){
   cur=Math.min(21,Math.max(1,n));save();
@@ -390,6 +419,7 @@ $("copyDeck").onclick=()=>{
   const show=()=>{ta.style.display="block";ta.focus();ta.select();$("copyMsg").textContent="자동 복사가 막혀서 아래 글을 직접 복사해 주세요."};
   try{navigator.clipboard.writeText(t).then(()=>{ta.style.display="none";$("copyMsg").textContent="복사했어요. 채팅에 붙여 넣어 주세요."},show)}catch(e){show()}
 };
+$("multT").innerHTML=ATKS.map(a=>`<tr><th>${a}</th>${DEFS.map(d=>{const x=MULT[a][d];return `<td class="${x>=0.1?"up":x<=-0.1?"dn":""}">${x>0?"+":""}${Math.round(x*100)}%</td>`}).join("")}</tr>`).join("");
 renderPick();renderCard();renderDeck();
 }
 </script>
