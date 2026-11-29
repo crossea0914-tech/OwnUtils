@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>레기온 TD 2 웨이브 가이드 v2026.11.29 21:51</title>
+<title>레기온 TD 2 웨이브 가이드 v2026.11.29 21:59</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -48,6 +48,7 @@ h1{font-size:clamp(28px,4vw,44px)}h2{font-size:clamp(24px,3vw,32px);margin-botto
 .mbody h3{font-size:16px;margin:14px 0 4px}.mbody ul{margin:0;padding-left:20px}.mbody li{margin:4px 0}
 .mfoot{padding:12px 18px 16px;display:flex;justify-content:flex-end}
 .merc{margin:4px 0 2px;flex:1 1 260px;max-width:520px}.merc input{width:100%}.leak input{width:110px}
+.log[hidden]{display:none}
 .res.ok{border-color:var(--good)}.res.part{border-color:#c98a00}.res.bad{border-color:var(--bad)}
 .logt{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 10px}
 .logt th,.logt td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;white-space:nowrap}
@@ -144,8 +145,8 @@ footer{font-size:13px;color:var(--mute)}
 </head>
 <body>
 <header class="band top"><div class="wrap">
-  <div class="hrow"><h1>레기온 TD 2 웨이브 가이드 <span class="ver">v2026.11.29 21:51</span></h1><button type="button" class="info" id="infoBtn" aria-haspopup="dialog" aria-controls="infoDlg" aria-label="계산이 얼마나 맞는지 설명 보기" title="계산이 얼마나 맞나요?">!</button></div>
-  <p class="verline">업데이트 2026.11.29 21:51 (한국 시간) · 게임 데이터 26.11 공식 가이드 · 상성 배율 게임 내 F11 표</p>
+  <div class="hrow"><h1>레기온 TD 2 웨이브 가이드 <span class="ver">v2026.11.29 21:59</span></h1><button type="button" class="info" id="infoBtn" aria-haspopup="dialog" aria-controls="infoDlg" aria-label="계산이 얼마나 맞는지 설명 보기" title="계산이 얼마나 맞나요?">!</button></div>
+  <p class="verline">업데이트 2026.11.29 21:59 (한국 시간) · 게임 데이터 26.11 공식 가이드 · 상성 배율 게임 내 F11 표</p>
   <p>웨이브를 고르면 몬스터와 추천 타입이 나와요. ← → 키로도 넘길 수 있어요.</p>
   <div class="waves" id="waves" role="toolbar" aria-label="웨이브 선택"></div>
 </div></header>
@@ -159,7 +160,7 @@ footer{font-size:13px;color:var(--mute)}
 <section class="band"><div class="wrap">
   <article class="card" id="card" aria-live="polite"></article>
   <div class="nav"><button class="btn" id="prev">← 이전 웨이브</button><button class="btn p" id="next">다음 웨이브 →</button></div>
-  <section class="log" aria-labelledby="logT">
+  <section class="log" id="logSec" aria-labelledby="logT" hidden>
     <h2 id="logT" class="sub" style="margin-top:18px">결과 기록</h2>
     <p class="note" style="font-size:14px">게임에서 이 웨이브를 막았는지 눌러 주세요. 지금 덱과 전력비가 같이 저장돼요. 10~20개쯤 모이면 "기록 복사"로 붙여 넣어 주시면 판정 기준을 맞춰 드려요.</p>
     <div class="row" style="align-items:end">
@@ -250,7 +251,7 @@ footer{font-size:13px;color:var(--mute)}
         <li><b>기타 게임 요소</b>: 용병, 군단 주문, 킹 업그레이드, 업그레이드 시점은 반영하지 않아요.</li>
       </ul>
       <h3>더 정확하게 만들려면</h3>
-      <p>웨이브 카드 아래 <b>결과 기록</b>에서 막음 / 일부 샘 / 뚫림을 눌러 주세요. 10~20개쯤 모이면 "기록 복사"로 붙여 넣어 주시면 경계값을 다시 맞춰 드려요.</p>
+      <p>실제로 막았는지, 얼마나 샜는지 결과가 쌓이면 그 결과에 맞춰 경계값을 다시 조정해요.</p>
     </div>
     <div class="mfoot"><button type="button" class="btn p" id="infoOk">닫기</button></div>
   </div>
@@ -523,7 +524,7 @@ let clearArm=false;
 $("logClear").onclick=()=>{if(!logs.length)return;if(!clearArm){clearArm=true;$("logClear").textContent="한 번 더 누르면 모두 지워져요";setTimeout(()=>{clearArm=false;$("logClear").textContent="기록 모두 지우기"},4000);return}
   logs=[];clearArm=false;$("logClear").textContent="기록 모두 지우기";save();renderLog();$("logCopyMsg").textContent="기록을 모두 지웠어요."};
 $("logCopy").onclick=()=>{if(!logs.length){$("logCopyMsg").textContent="복사할 기록이 없어요.";return}
-  const t=`결과 기록 ${logs.length}개 (페이지 v2026.11.29 21:51)\n시각|웨이브|결과|샌%|용병|판정|전력비|가치|마릿수|덱\n`+logs.map(r=>[r.t,r.w,r.r,r.lk==null?"-":r.lk,r.m||"-",r.v,r.p==null?"-":r.p,r.val,r.n,r.d].join("|")).join("\n");
+  const t=`결과 기록 ${logs.length}개 (페이지 v2026.11.29 21:59)\n시각|웨이브|결과|샌%|용병|판정|전력비|가치|마릿수|덱\n`+logs.map(r=>[r.t,r.w,r.r,r.lk==null?"-":r.lk,r.m||"-",r.v,r.p==null?"-":r.p,r.val,r.n,r.d].join("|")).join("\n");
   const ta=$("logText");ta.value=t;
   const show=()=>{ta.style.display="block";ta.focus();ta.select();$("logCopyMsg").textContent="자동 복사가 막혀서 아래 글을 직접 복사해 주세요."};
   try{navigator.clipboard.writeText(t).then(()=>{ta.style.display="none";$("logCopyMsg").textContent="복사했어요. 채팅에 붙여 넣어 주세요."},show)}catch(e){show()}};
@@ -535,6 +536,15 @@ $("infoBtn").onclick=openInfo;$("infoClose").onclick=closeInfo;$("infoOk").oncli
 $("infoDlg").addEventListener("click",e=>{if(e.target.id==="infoDlg")closeInfo()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("infoDlg").hidden){e.preventDefault();closeInfo()}},true);
 renderLog();
+// 결과 기록은 기본으로 숨기고, / 키를 1초 안에 연달아 3번 누르면 보이기·숨기기 (입력칸에서는 무시)
+{let n=0,last=0;
+  try{if(localStorage.getItem("ltd2log")==="1")$("logSec").hidden=false}catch(e){}
+  document.addEventListener("keydown",e=>{
+    if(e.key!=="/"||e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+    const t=Date.now();n=t-last<1000?n+1:1;last=t;
+    if(n>=3){n=0;const sec=$("logSec"),show=sec.hidden;sec.hidden=!show;try{localStorage.setItem("ltd2log",show?"1":"0")}catch(x){}
+      if(show)sec.scrollIntoView({behavior:"smooth",block:"start"})}
+  })}
 // 스크롤하면 상단에 현재 웨이브 요약
 function renderMini(){const w=W[cur-1],j=judge(w);
   $("mTxt").innerHTML=`<b>${w.n}웨이브</b>${esc(w.name)} · ${w.atk} 공격 / ${DL(w.def)} · 추천 ${recAtk(w.def)} 공격${j?` <span class="mv ${j.c}">${j.t}${j.pw?" ×"+fx(j.pw.ratio):""}</span>`:""}`}
