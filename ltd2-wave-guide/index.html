@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>레기온 TD 2 웨이브 가이드 v2026.11.29 21:37</title>
+<title>레기온 TD 2 웨이브 가이드 v2026.11.29 21:42</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -144,8 +144,8 @@ footer{font-size:13px;color:var(--mute)}
 </head>
 <body>
 <header class="band top"><div class="wrap">
-  <div class="hrow"><h1>레기온 TD 2 웨이브 가이드 <span class="ver">v2026.11.29 21:37</span></h1><button type="button" class="info" id="infoBtn" aria-haspopup="dialog" aria-controls="infoDlg" aria-label="계산이 얼마나 맞는지 설명 보기" title="계산이 얼마나 맞나요?">!</button></div>
-  <p class="verline">업데이트 2026.11.29 21:37 (한국 시간) · 게임 데이터 26.11 공식 가이드 · 상성 배율 게임 내 F11 표</p>
+  <div class="hrow"><h1>레기온 TD 2 웨이브 가이드 <span class="ver">v2026.11.29 21:42</span></h1><button type="button" class="info" id="infoBtn" aria-haspopup="dialog" aria-controls="infoDlg" aria-label="계산이 얼마나 맞는지 설명 보기" title="계산이 얼마나 맞나요?">!</button></div>
+  <p class="verline">업데이트 2026.11.29 21:42 (한국 시간) · 게임 데이터 26.11 공식 가이드 · 상성 배율 게임 내 F11 표</p>
   <p>웨이브를 고르면 몬스터와 추천 타입이 나와요. ← → 키로도 넘길 수 있어요.</p>
   <div class="waves" id="waves" role="toolbar" aria-label="웨이브 선택"></div>
 </div></header>
@@ -217,11 +217,12 @@ footer{font-size:13px;color:var(--mute)}
       <dt>가치</dt><dd>덱 가치는 공식 가이드의 유닛 가치(업그레이드까지 쓴 총 골드)를 더한 값이에요. 웨이브 카드에 게임의 추천 가치를 넣은 웨이브만 판정에 반영해요. 90% 미만 <b>부족</b>, 90~110% <b>적정</b>, 110% 초과 <b>여유</b>.</dd>
     </dl>
     <ul class="verdicts">
-      <li><i class="sw x"></i><b>위험</b> 하나라도 해당: 전력비 0.5 미만 · 탱 부족 · 딜 평균 −0.25 이하(나쁨이 좋음보다 덱의 1/4 이상 많음) · 가치 부족. 단, 전력비가 2 이상이면 탱·딜 상성 때문인 위험은 보통으로 완화</li>
-      <li><i class="sw g"></i><b>유리</b> 탱 충분하고 딜 평균 +0.25 이상, 또는 탱 버팀이고 딜 평균 +0.5 이상. 전력비 1 이상, 추천 가치를 넣었다면 100% 이상일 때만</li>
-      <li><i class="sw m"></i><b>보통</b> 위험도 유리도 아닌 경우</li>
+      <li><i class="sw x"></i><b>위험</b> 전력비 0.5 미만이거나 가치 부족. 전력비를 계산할 수 없을 때(직접 입력 유닛만 있을 때)는 탱 부족 또는 딜 평균 −0.25 이하(나쁨이 좋음보다 덱의 1/4 이상 많음)</li>
+      <li><i class="sw g"></i><b>유리</b> 전력비 1 이상이면서, 탱 충분하고 딜 평균 +0.25 이상 또는 탱 버팀이고 딜 평균 +0.5 이상. 추천 가치를 넣었다면 100% 이상일 때만</li>
+      <li><i class="sw m"></i><b>보통</b> 위험도 유리도 아닌 경우. 전력비 0.5~1은 막을 수도 일부 샐 수도 있는 구간이에요</li>
+      <li class="note">이 기준은 실제 결과 기록 8개(1~8웨이브)에 맞춰 정했어요. 전력비 0.5 이상은 모두 막음 또는 일부 샘, 0.5 미만은 일부 샘 또는 뚫림이었어요.</li>
     </ul>
-    <p class="note">경계값(−0.25, +0.25, +0.5, 300, 1,000, 전력비 0.5·1·2, 90%)은 웨이브 데이터와 실제 플레이 결과를 보고 정한 기준이고, 게임 공식 수치가 아니에요. 전력비는 모든 유닛이 처음부터 끝까지 동시에 싸운다고 가정한 대략적인 값이에요. 용병·배치·특수 능력(회복, 소환, 광역 등)은 반영하지 않아요.</p>
+    <p class="note">경계값(−0.25, +0.25, +0.5, 300, 1,000, 전력비 0.5·1, 90%)은 웨이브 데이터와 실제 플레이 결과를 보고 정한 기준이고, 게임 공식 수치가 아니에요. 전력비는 모든 유닛이 처음부터 끝까지 동시에 싸운다고 가정한 대략적인 값이에요. 용병·배치·특수 능력(회복, 소환, 광역 등)은 반영하지 않아요.</p>
   </section>
 </div></section>
 </main>
@@ -241,7 +242,7 @@ footer{font-size:13px;color:var(--mute)}
       <ul>
         <li><b>특수 능력이 큰 유닛</b>: 알주머니, 영혼의 문처럼 초당 피해가 0으로 나오는 유닛, 회복·광역·버프 유닛은 실제보다 약하게 계산돼요. 웨이브의 포식이나 독 같은 능력도 빠져 있어요.</li>
         <li><b>배치와 사거리</b>: 모든 유닛이 처음부터 끝까지 동시에 싸운다고 계산해요. 실제로는 앞줄이 먼저 맞고, 원거리 유닛은 덜 맞고, 탱커가 빨리 죽으면 딜러가 노출돼요.</li>
-        <li><b>경계값(0.5, 1, 2)</b>: 실제 결과 몇 개에 맞춰 정한 값이라 아직 검증이 부족해요. 전력비 0.5~1은 막을 수도, 뚫릴 수도 있는 구간이에요.</li>
+        <li><b>경계값(0.5, 1)</b>: 실제 결과 8개(1~8웨이브)에 맞춰 정한 값이라 뒤쪽 웨이브는 아직 검증이 부족해요. 전력비 0.5~1은 막을 수도, 뚫릴 수도 있는 구간이에요.</li>
         <li><b>기타 게임 요소</b>: 용병, 군단 주문, 킹 업그레이드, 업그레이드 시점은 반영하지 않아요.</li>
       </ul>
       <h3>더 정확하게 만들려면</h3>
@@ -349,9 +350,10 @@ function judge(w){
   const need=Math.min(n,tanksNeeded(w)),tank=dfn.g>=need?1:dfn.g+dfn.m>=need?0:-1;
   // 딜: 덱 전체가 같이 넣으므로 평균으로 판정
   let c=off.avg<=-0.25||tank<0?"x":(tank>0&&off.avg>=0.25)||(tank===0&&off.avg>=0.5)?"g":"m";
-  // 전투 계산: 전력비(버티는 시간 ÷ 처치 시간) 0.5 미만 위험, 1 미만이면 최대 보통, 2 이상이면 상성 위험을 보통으로 완화
+  // 전투 계산이 있으면 전력비가 판정의 중심: 0.5 미만 위험, 0.5~1 보통, 1 이상이면 상성으로 유리/보통 구분
+  // (2026-11-29 실제 결과 8개: 0.5 이상은 모두 막음 또는 일부 샘, 0.5 미만은 일부 샘 또는 뚫림)
   const pw=power(w);
-  if(pw){if(pw.ratio<0.5)c="x";else if(pw.ratio<1){if(c==="g")c="m"}else if(pw.ratio>=2&&c==="x")c="m"}
+  if(pw){c=pw.ratio<0.5?"x":pw.ratio<1?"m":(c==="x"?"m":c)}
   // 가치: 게임 추천 가치를 입력한 웨이브만, 90% 미만이면 위험, 상성 유리여도 적정 미만이면 보통으로
   const vs=valueState(w);if(vs){if(vs.s==="x")c="x";else if(c==="g"&&vs.p<100)c="m"}
   return {off,dfn,n,c,tank,need,vs,pw,t:{g:"유리",m:"보통",x:"위험"}[c]};
@@ -515,7 +517,7 @@ let clearArm=false;
 $("logClear").onclick=()=>{if(!logs.length)return;if(!clearArm){clearArm=true;$("logClear").textContent="한 번 더 누르면 모두 지워져요";setTimeout(()=>{clearArm=false;$("logClear").textContent="기록 모두 지우기"},4000);return}
   logs=[];clearArm=false;$("logClear").textContent="기록 모두 지우기";save();renderLog();$("logCopyMsg").textContent="기록을 모두 지웠어요."};
 $("logCopy").onclick=()=>{if(!logs.length){$("logCopyMsg").textContent="복사할 기록이 없어요.";return}
-  const t=`결과 기록 ${logs.length}개 (페이지 v2026.11.29 21:37)\n시각|웨이브|결과|용병|판정|전력비|가치|마릿수|덱\n`+logs.map(r=>[r.t,r.w,r.r,r.m||"-",r.v,r.p==null?"-":r.p,r.val,r.n,r.d].join("|")).join("\n");
+  const t=`결과 기록 ${logs.length}개 (페이지 v2026.11.29 21:42)\n시각|웨이브|결과|용병|판정|전력비|가치|마릿수|덱\n`+logs.map(r=>[r.t,r.w,r.r,r.m||"-",r.v,r.p==null?"-":r.p,r.val,r.n,r.d].join("|")).join("\n");
   const ta=$("logText");ta.value=t;
   const show=()=>{ta.style.display="block";ta.focus();ta.select();$("logCopyMsg").textContent="자동 복사가 막혀서 아래 글을 직접 복사해 주세요."};
   try{navigator.clipboard.writeText(t).then(()=>{ta.style.display="none";$("logCopyMsg").textContent="복사했어요. 채팅에 붙여 넣어 주세요."},show)}catch(e){show()}};
