@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>레기온 TD 2 웨이브 가이드 v2026.11.29 21:42</title>
+<title>레기온 TD 2 웨이브 가이드 v2026.11.29 21:51</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -47,7 +47,7 @@ h1{font-size:clamp(28px,4vw,44px)}h2{font-size:clamp(24px,3vw,32px);margin-botto
 .mbody{padding:0 18px;overflow-y:auto;font-size:15px}
 .mbody h3{font-size:16px;margin:14px 0 4px}.mbody ul{margin:0;padding-left:20px}.mbody li{margin:4px 0}
 .mfoot{padding:12px 18px 16px;display:flex;justify-content:flex-end}
-.merc{margin:4px 0 2px;max-width:520px}.merc input{width:100%}
+.merc{margin:4px 0 2px;flex:1 1 260px;max-width:520px}.merc input{width:100%}.leak input{width:110px}
 .res.ok{border-color:var(--good)}.res.part{border-color:#c98a00}.res.bad{border-color:var(--bad)}
 .logt{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 10px}
 .logt th,.logt td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;white-space:nowrap}
@@ -144,8 +144,8 @@ footer{font-size:13px;color:var(--mute)}
 </head>
 <body>
 <header class="band top"><div class="wrap">
-  <div class="hrow"><h1>레기온 TD 2 웨이브 가이드 <span class="ver">v2026.11.29 21:42</span></h1><button type="button" class="info" id="infoBtn" aria-haspopup="dialog" aria-controls="infoDlg" aria-label="계산이 얼마나 맞는지 설명 보기" title="계산이 얼마나 맞나요?">!</button></div>
-  <p class="verline">업데이트 2026.11.29 21:42 (한국 시간) · 게임 데이터 26.11 공식 가이드 · 상성 배율 게임 내 F11 표</p>
+  <div class="hrow"><h1>레기온 TD 2 웨이브 가이드 <span class="ver">v2026.11.29 21:51</span></h1><button type="button" class="info" id="infoBtn" aria-haspopup="dialog" aria-controls="infoDlg" aria-label="계산이 얼마나 맞는지 설명 보기" title="계산이 얼마나 맞나요?">!</button></div>
+  <p class="verline">업데이트 2026.11.29 21:51 (한국 시간) · 게임 데이터 26.11 공식 가이드 · 상성 배율 게임 내 F11 표</p>
   <p>웨이브를 고르면 몬스터와 추천 타입이 나와요. ← → 키로도 넘길 수 있어요.</p>
   <div class="waves" id="waves" role="toolbar" aria-label="웨이브 선택"></div>
 </div></header>
@@ -162,7 +162,11 @@ footer{font-size:13px;color:var(--mute)}
   <section class="log" aria-labelledby="logT">
     <h2 id="logT" class="sub" style="margin-top:18px">결과 기록</h2>
     <p class="note" style="font-size:14px">게임에서 이 웨이브를 막았는지 눌러 주세요. 지금 덱과 전력비가 같이 저장돼요. 10~20개쯤 모이면 "기록 복사"로 붙여 넣어 주시면 판정 기준을 맞춰 드려요.</p>
-    <label class="merc">같이 온 용병 (선택, 이름만 쉼표로 구분)<input id="logMerc" maxlength="120" placeholder="예: 브루트" autocomplete="off"></label>
+    <div class="row" style="align-items:end">
+      <label class="merc">같이 온 용병 (선택, 이름만 쉼표로 구분)<input id="logMerc" maxlength="120" placeholder="예: 브루트" autocomplete="off"></label>
+      <label class="leak">샌 비율 % (선택)<input id="logLeak" inputmode="numeric" maxlength="3" placeholder="예: 57" autocomplete="off"></label>
+    </div>
+    <p class="note" style="margin:0 0 4px">샌 비율을 넣으면 어느 버튼을 눌러도 비율로 자동 분류돼요: 0% 막음 · 1~69% 일부 샘 · 70% 이상 뚫림. 비우면 누른 버튼대로 기록돼요.</p>
     <div class="row" id="logBtns">
       <button class="btn res ok" type="button" data-r="막음">막음</button>
       <button class="btn res part" type="button" data-r="일부 샘">일부 샘</button>
@@ -503,21 +507,23 @@ function renderLog(){
   const L=$("logList");
   if(!logs.length){L.innerHTML=`<p class="note">아직 기록이 없어요.</p>`;return}
   const rows=logs.slice().reverse().slice(0,30);
-  L.innerHTML=`<div class="scroll"><table class="logt"><thead><tr><th>시각</th><th>웨이브</th><th>결과</th><th>용병</th><th>판정</th><th>전력비</th><th>가치</th><th>덱</th><th></th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.t)}</td><td class="num">${r.w}</td><td>${esc(r.r)}</td><td class="deck">${r.m?esc(r.m):"–"}</td><td>${esc(r.v)}</td><td class="num">${r.p==null?"–":"×"+fx(r.p)}</td><td class="num">${fmt(r.val||0)}</td><td class="deck">${esc(r.n)}마리 · ${esc(r.d)}</td><td><button type="button" data-id="${esc(r.id)}" aria-label="이 기록 삭제">×</button></td></tr>`).join("")}</tbody></table></div>${logs.length>30?`<p class="note">최근 30개만 보여요. 복사하면 전체 ${logs.length}개가 복사돼요.</p>`:""}`;
+  L.innerHTML=`<div class="scroll"><table class="logt"><thead><tr><th>시각</th><th>웨이브</th><th>결과</th><th>샌 %</th><th>용병</th><th>판정</th><th>전력비</th><th>가치</th><th>덱</th><th></th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.t)}</td><td class="num">${r.w}</td><td>${esc(r.r)}</td><td class="num">${r.lk==null?"–":r.lk+"%"}</td><td class="deck">${r.m?esc(r.m):"–"}</td><td>${esc(r.v)}</td><td class="num">${r.p==null?"–":"×"+fx(r.p)}</td><td class="num">${fmt(r.val||0)}</td><td class="deck">${esc(r.n)}마리 · ${esc(r.d)}</td><td><button type="button" data-id="${esc(r.id)}" aria-label="이 기록 삭제">×</button></td></tr>`).join("")}</tbody></table></div>${logs.length>30?`<p class="note">최근 30개만 보여요. 복사하면 전체 ${logs.length}개가 복사돼요.</p>`:""}`;
 }
 $("logBtns").addEventListener("click",e=>{const b=e.target.closest("button[data-r]");if(!b)return;
   if(!units.length||isSample){$("logMsg").textContent="먼저 내 덱을 넣어 주세요.";return}
   const w=W[cur-1],j=judge(w),now=new Date(),pad=n=>String(n).padStart(2,"0");
-  logs.push({id:String(Date.now())+Math.random().toString(36).slice(2,6),t:`${now.getMonth()+1}/${now.getDate()} ${pad(now.getHours())}:${pad(now.getMinutes())}`,w:w.n,r:b.dataset.r,v:j.t,p:j.pw?Math.round(j.pw.ratio*100)/100:null,val:deckValue().v,n:units.length,d:deckSummary(),m:$("logMerc").value.split(/[,，]/).map(x=>x.trim()).filter(Boolean).join(", ")});
-  $("logMerc").value="";
+  const lt=String($("logLeak").value).replace(/[^0-9]/g,""),lk=lt===""?null:Math.min(100,+lt);
+  const res=lk==null?b.dataset.r:lk===0?"막음":lk<70?"일부 샘":"뚫림";
+  logs.push({id:String(Date.now())+Math.random().toString(36).slice(2,6),t:`${now.getMonth()+1}/${now.getDate()} ${pad(now.getHours())}:${pad(now.getMinutes())}`,w:w.n,r:res,lk,v:j.t,p:j.pw?Math.round(j.pw.ratio*100)/100:null,val:deckValue().v,n:units.length,d:deckSummary(),m:$("logMerc").value.split(/[,，]/).map(x=>x.trim()).filter(Boolean).join(", ")});
+  $("logMerc").value="";$("logLeak").value="";
   if(logs.length>500)logs=logs.slice(-500);
-  save();renderLog();const lm=logs[logs.length-1].m;$("logMsg").textContent=`${w.n}웨이브 "${b.dataset.r}"${lm?" (용병: "+lm+")":""} 기록했어요. (총 ${logs.length}개)`});
+  save();renderLog();const lm=logs[logs.length-1].m;$("logMsg").textContent=`${w.n}웨이브 "${res}"${lk!=null?" (샌 비율 "+lk+"%)":""}${lm?" (용병: "+lm+")":""} 기록했어요. (총 ${logs.length}개)`});
 $("logList").addEventListener("click",e=>{const b=e.target.closest("button[data-id]");if(!b)return;logs=logs.filter(r=>r.id!==b.dataset.id);save();renderLog()});
 let clearArm=false;
 $("logClear").onclick=()=>{if(!logs.length)return;if(!clearArm){clearArm=true;$("logClear").textContent="한 번 더 누르면 모두 지워져요";setTimeout(()=>{clearArm=false;$("logClear").textContent="기록 모두 지우기"},4000);return}
   logs=[];clearArm=false;$("logClear").textContent="기록 모두 지우기";save();renderLog();$("logCopyMsg").textContent="기록을 모두 지웠어요."};
 $("logCopy").onclick=()=>{if(!logs.length){$("logCopyMsg").textContent="복사할 기록이 없어요.";return}
-  const t=`결과 기록 ${logs.length}개 (페이지 v2026.11.29 21:42)\n시각|웨이브|결과|용병|판정|전력비|가치|마릿수|덱\n`+logs.map(r=>[r.t,r.w,r.r,r.m||"-",r.v,r.p==null?"-":r.p,r.val,r.n,r.d].join("|")).join("\n");
+  const t=`결과 기록 ${logs.length}개 (페이지 v2026.11.29 21:51)\n시각|웨이브|결과|샌%|용병|판정|전력비|가치|마릿수|덱\n`+logs.map(r=>[r.t,r.w,r.r,r.lk==null?"-":r.lk,r.m||"-",r.v,r.p==null?"-":r.p,r.val,r.n,r.d].join("|")).join("\n");
   const ta=$("logText");ta.value=t;
   const show=()=>{ta.style.display="block";ta.focus();ta.select();$("logCopyMsg").textContent="자동 복사가 막혀서 아래 글을 직접 복사해 주세요."};
   try{navigator.clipboard.writeText(t).then(()=>{ta.style.display="none";$("logCopyMsg").textContent="복사했어요. 채팅에 붙여 넣어 주세요."},show)}catch(e){show()}};
