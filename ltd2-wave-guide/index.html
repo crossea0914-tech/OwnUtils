@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>레기온 TD 2 웨이브 가이드 v2026.11.29 21:11</title>
+<title>레기온 TD 2 웨이브 가이드 v2026.11.29 21:32</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -27,6 +27,23 @@ h1{font-size:clamp(28px,4vw,44px)}h2{font-size:clamp(24px,3vw,32px);margin-botto
 .top p{margin:6px 0 0;color:#d6ddff;font-size:15px}
 .ver{font-family:"Noto Sans KR",sans-serif;font-size:15px;font-weight:500;color:#d6ddff;vertical-align:middle;white-space:nowrap}
 .top .verline{font-size:13px;margin-top:4px}
+.hrow{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.info{flex:none;width:44px;height:44px;border-radius:99px;border:2px solid rgba(255,255,255,.7);background:transparent;color:#fff;font:700 22px "Noto Sans KR",sans-serif;cursor:pointer;line-height:1}
+.info:hover{background:rgba(255,255,255,.15)}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(8,12,32,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.modal[hidden]{display:none}
+.mbox{background:var(--panel);color:var(--ink);border-radius:16px;max-width:640px;width:100%;max-height:min(86vh,760px);display:flex;flex-direction:column;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.mhead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px 8px}
+.mhead h2{font-size:22px}
+.mclose{width:44px;height:44px;border-radius:99px;border:0;background:var(--midBg);color:var(--ink);font-size:22px;cursor:pointer}
+.mbody{padding:0 18px;overflow-y:auto;font-size:15px}
+.mbody h3{font-size:16px;margin:14px 0 4px}.mbody ul{margin:0;padding-left:20px}.mbody li{margin:4px 0}
+.mfoot{padding:12px 18px 16px;display:flex;justify-content:flex-end}
+.res.ok{border-color:var(--good)}.res.part{border-color:#c98a00}.res.bad{border-color:var(--bad)}
+.logt{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 10px}
+.logt th,.logt td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;white-space:nowrap}
+.logt td.num{text-align:right}.logt td.deck{white-space:normal;min-width:12em;color:var(--mute);font-size:13px}
+.logt button{min-height:34px;width:34px;border:0;border-radius:99px;background:var(--midBg);color:var(--ink);cursor:pointer}
 .waves{display:flex;gap:6px;overflow-x:auto;padding:16px 0 4px;scroll-snap-type:x mandatory}
 .waves button{flex:none;scroll-snap-align:start;width:44px;height:44px;border-radius:10px;border:2px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:700 16px "Noto Sans KR",sans-serif;cursor:pointer}
 .waves button.boss{border-color:#ff8f9a}
@@ -118,8 +135,8 @@ footer{font-size:13px;color:var(--mute)}
 </head>
 <body>
 <header class="band top"><div class="wrap">
-  <h1>레기온 TD 2 웨이브 가이드 <span class="ver">v2026.11.29 21:11</span></h1>
-  <p class="verline">업데이트 2026.11.29 21:11 (한국 시간) · 게임 데이터 26.11 공식 가이드 · 상성 배율 게임 내 F11 표</p>
+  <div class="hrow"><h1>레기온 TD 2 웨이브 가이드 <span class="ver">v2026.11.29 21:32</span></h1><button type="button" class="info" id="infoBtn" aria-haspopup="dialog" aria-controls="infoDlg" aria-label="계산이 얼마나 맞는지 설명 보기" title="계산이 얼마나 맞나요?">!</button></div>
+  <p class="verline">업데이트 2026.11.29 21:32 (한국 시간) · 게임 데이터 26.11 공식 가이드 · 상성 배율 게임 내 F11 표</p>
   <p>웨이브를 고르면 몬스터와 추천 타입이 나와요. ← → 키로도 넘길 수 있어요.</p>
   <div class="waves" id="waves" role="toolbar" aria-label="웨이브 선택"></div>
 </div></header>
@@ -128,6 +145,19 @@ footer{font-size:13px;color:var(--mute)}
 <section class="band"><div class="wrap">
   <article class="card" id="card" aria-live="polite"></article>
   <div class="nav"><button class="btn" id="prev">← 이전 웨이브</button><button class="btn p" id="next">다음 웨이브 →</button></div>
+  <section class="log" aria-labelledby="logT">
+    <h2 id="logT" class="sub" style="margin-top:18px">결과 기록</h2>
+    <p class="note" style="font-size:14px">게임에서 이 웨이브를 막았는지 눌러 주세요. 지금 덱과 전력비가 같이 저장돼요. 10~20개쯤 모이면 "기록 복사"로 붙여 넣어 주시면 판정 기준을 맞춰 드려요.</p>
+    <div class="row" id="logBtns">
+      <button class="btn res ok" type="button" data-r="막음">막음</button>
+      <button class="btn res part" type="button" data-r="일부 샘">일부 샘</button>
+      <button class="btn res bad" type="button" data-r="뚫림">뚫림</button>
+      <span class="note" id="logMsg" aria-live="polite"></span>
+    </div>
+    <div id="logList"></div>
+    <div class="row"><button class="btn" type="button" id="logCopy">기록 복사</button><button class="btn" type="button" id="logClear">기록 모두 지우기</button><span class="note" id="logCopyMsg" aria-live="polite"></span></div>
+    <textarea id="logText" readonly aria-label="결과 기록" style="display:none;width:100%;min-height:120px;font:13px 'Noto Sans KR';border-radius:10px;border:2px solid var(--line);background:var(--panel);color:var(--ink);padding:8px"></textarea>
+  </section>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
@@ -180,6 +210,31 @@ footer{font-size:13px;color:var(--mute)}
   </section>
 </div></section>
 </main>
+
+<div class="modal" id="infoDlg" role="dialog" aria-modal="true" aria-labelledby="infoT" hidden>
+  <div class="mbox">
+    <div class="mhead"><h2 id="infoT">이 계산은 얼마나 맞나요?</h2><button type="button" class="mclose" id="infoClose" aria-label="닫기">×</button></div>
+    <div class="mbody">
+      <p>용병 없이 내 유닛과 웨이브 유닛만 비교하면 <b>대략적인 방향은 맞아요.</b> 다만 차이가 꽤 나는 경우도 있어요.</p>
+      <h3>잘 맞을 만한 경우</h3>
+      <ul>
+        <li><b>특수 능력이 적은 유닛 위주의 덱</b>: 체력과 초당 피해가 실제 전투력을 잘 대표해요.</li>
+        <li><b>확실히 이기거나 지는 웨이브</b>: 전력비가 2 이상이거나 0.3 아래처럼 차이가 크면 거의 맞아요.</li>
+        <li><b>웨이브끼리 비교</b>: 어느 웨이브부터 힘들어지는지는 꽤 잘 보여 줘요.</li>
+      </ul>
+      <h3>잘 안 맞을 수 있는 경우</h3>
+      <ul>
+        <li><b>특수 능력이 큰 유닛</b>: 알주머니, 영혼의 문처럼 초당 피해가 0으로 나오는 유닛, 회복·광역·버프 유닛은 실제보다 약하게 계산돼요. 웨이브의 포식이나 독 같은 능력도 빠져 있어요.</li>
+        <li><b>배치와 사거리</b>: 모든 유닛이 처음부터 끝까지 동시에 싸운다고 계산해요. 실제로는 앞줄이 먼저 맞고, 원거리 유닛은 덜 맞고, 탱커가 빨리 죽으면 딜러가 노출돼요.</li>
+        <li><b>경계값(0.5, 1, 2)</b>: 실제 결과 몇 개에 맞춰 정한 값이라 아직 검증이 부족해요. 전력비 0.5~1은 막을 수도, 뚫릴 수도 있는 구간이에요.</li>
+        <li><b>기타 게임 요소</b>: 용병, 군단 주문, 킹 업그레이드, 업그레이드 시점은 반영하지 않아요.</li>
+      </ul>
+      <h3>더 정확하게 만들려면</h3>
+      <p>웨이브 카드 아래 <b>결과 기록</b>에서 막음 / 일부 샘 / 뚫림을 눌러 주세요. 10~20개쯤 모이면 "기록 복사"로 붙여 넣어 주시면 경계값을 다시 맞춰 드려요.</p>
+    </div>
+    <div class="mfoot"><button type="button" class="btn p" id="infoOk">닫기</button></div>
+  </div>
+</div>
 
 <footer class="band" style="padding-top:0"><div class="wrap">
   수치·유닛 출처: 레기온 TD 2 공식 가이드(beta.legiontd2.com/guide/units, 페이지 표기 "Last updated 26.11", 2026-11-29 확인), 상성: Legion TD 2 Wiki. 몬스터·유닛 이름은 직접 번역한 것이고, 이후 패치에서 수치가 바뀔 수 있어요. 상성은 강함/약함만 반영하고 배율은 반영하지 않았어요. 판정 방법은 위 "계산 기준"을 봐 주세요.
@@ -249,7 +304,8 @@ let store={};try{store=JSON.parse(localStorage.getItem("ltd2guide")||"{}")}catch
 {const OLD={["신"+"속"]:"민첩",["요"+"새"]:"판금",["비"+"전"]:"마법방어",["비물"+"질"]:"순수방어"};if(Array.isArray(store.units))for(const u of store.units)if(u&&OLD[u.def])u.def=OLD[u.def]}
 let cur=store.cur||1,units=Array.isArray(store.units)?store.units:SAMPLE.slice(),isSample=!Array.isArray(store.units);
 let rec=store.rec&&typeof store.rec==="object"?store.rec:{};
-const save=()=>{try{localStorage.setItem("ltd2guide",JSON.stringify({cur,units:isSample?undefined:units,rec}))}catch(e){}};
+let logs=Array.isArray(store.logs)?store.logs:[];
+const save=()=>{try{localStorage.setItem("ltd2guide",JSON.stringify({cur,units:isSample?undefined:units,rec,logs}))}catch(e){}};
 // 덱 가치: 유닛 비용을 업그레이드 경로를 따라 누적(기본 비용 + 업그레이드 비용)한 추정치
 function deckValue(){let v=0,unk=0;for(const d of units){const u=unitOf(d);if(u)v+=u.val;else unk++}return {v,unk}}
 function valueState(w){const r=+rec[w.n];if(!r||!units.length)return null;const {v}=deckValue(),p=Math.round(v/r*100);return {r,v,p,s:p<90?"x":p>110?"g":"m",t:p<90?"부족":p>110?"여유":"적정"}}
@@ -386,7 +442,7 @@ $("card").addEventListener("change",e=>{if(e.target.id!=="recVal")return;
   const v=parseInt(String(e.target.value).replace(/[^0-9]/g,""),10);
   if(v>0)rec[cur]=v;else delete rec[cur];save();renderCard();renderDeck()});
 $("prev").onclick=()=>go(cur-1);$("next").onclick=()=>go(cur+1);
-document.addEventListener("keydown",e=>{if(/INPUT|SELECT/.test(e.target.tagName))return;if(e.key==="ArrowLeft")go(cur-1);if(e.key==="ArrowRight")go(cur+1)});
+document.addEventListener("keydown",e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(!$("infoDlg").hidden)return;if(e.key==="ArrowLeft")go(cur-1);if(e.key==="ArrowRight")go(cur+1)});
 $("form").addEventListener("submit",e=>{e.preventDefault();
   if(isSample){units=[];isSample=false}
   units.push({name:$("uName").value.trim(),atk:$("uAtk").value,def:$("uDef").value});
@@ -424,6 +480,37 @@ $("copyDeck").onclick=()=>{
   try{navigator.clipboard.writeText(t).then(()=>{ta.style.display="none";$("copyMsg").textContent="복사했어요. 채팅에 붙여 넣어 주세요."},show)}catch(e){show()}
 };
 $("multT").innerHTML=ATKS.map(a=>`<tr><th>${a}</th>${DEFS.map(d=>{const x=MULT[a][d];return `<td class="${x>=0.1?"up":x<=-0.1?"dn":""}">${x>0?"+":""}${Math.round(x*100)}%</td>`}).join("")}</tr>`).join("");
+// 결과 기록
+const deckSummary=()=>{const m=new Map();for(const u of units){const k=u.name||"유닛";m.set(k,(m.get(k)||0)+1)}return [...m].map(([k,n])=>n>1?k+"×"+n:k).join(", ")};
+function renderLog(){
+  const L=$("logList");
+  if(!logs.length){L.innerHTML=`<p class="note">아직 기록이 없어요.</p>`;return}
+  const rows=logs.slice().reverse().slice(0,30);
+  L.innerHTML=`<div class="scroll"><table class="logt"><thead><tr><th>시각</th><th>웨이브</th><th>결과</th><th>판정</th><th>전력비</th><th>가치</th><th>덱</th><th></th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.t)}</td><td class="num">${r.w}</td><td>${esc(r.r)}</td><td>${esc(r.v)}</td><td class="num">${r.p==null?"–":"×"+fx(r.p)}</td><td class="num">${fmt(r.val||0)}</td><td class="deck">${esc(r.n)}마리 · ${esc(r.d)}</td><td><button type="button" data-id="${esc(r.id)}" aria-label="이 기록 삭제">×</button></td></tr>`).join("")}</tbody></table></div>${logs.length>30?`<p class="note">최근 30개만 보여요. 복사하면 전체 ${logs.length}개가 복사돼요.</p>`:""}`;
+}
+$("logBtns").addEventListener("click",e=>{const b=e.target.closest("button[data-r]");if(!b)return;
+  if(!units.length||isSample){$("logMsg").textContent="먼저 내 덱을 넣어 주세요.";return}
+  const w=W[cur-1],j=judge(w),now=new Date(),pad=n=>String(n).padStart(2,"0");
+  logs.push({id:String(Date.now())+Math.random().toString(36).slice(2,6),t:`${now.getMonth()+1}/${now.getDate()} ${pad(now.getHours())}:${pad(now.getMinutes())}`,w:w.n,r:b.dataset.r,v:j.t,p:j.pw?Math.round(j.pw.ratio*100)/100:null,val:deckValue().v,n:units.length,d:deckSummary()});
+  if(logs.length>500)logs=logs.slice(-500);
+  save();renderLog();$("logMsg").textContent=`${w.n}웨이브 "${b.dataset.r}" 기록했어요. (총 ${logs.length}개)`});
+$("logList").addEventListener("click",e=>{const b=e.target.closest("button[data-id]");if(!b)return;logs=logs.filter(r=>r.id!==b.dataset.id);save();renderLog()});
+let clearArm=false;
+$("logClear").onclick=()=>{if(!logs.length)return;if(!clearArm){clearArm=true;$("logClear").textContent="한 번 더 누르면 모두 지워져요";setTimeout(()=>{clearArm=false;$("logClear").textContent="기록 모두 지우기"},4000);return}
+  logs=[];clearArm=false;$("logClear").textContent="기록 모두 지우기";save();renderLog();$("logCopyMsg").textContent="기록을 모두 지웠어요."};
+$("logCopy").onclick=()=>{if(!logs.length){$("logCopyMsg").textContent="복사할 기록이 없어요.";return}
+  const t=`결과 기록 ${logs.length}개 (페이지 v2026.11.29 21:32)\n시각|웨이브|결과|판정|전력비|가치|마릿수|덱\n`+logs.map(r=>[r.t,r.w,r.r,r.v,r.p==null?"-":r.p,r.val,r.n,r.d].join("|")).join("\n");
+  const ta=$("logText");ta.value=t;
+  const show=()=>{ta.style.display="block";ta.focus();ta.select();$("logCopyMsg").textContent="자동 복사가 막혀서 아래 글을 직접 복사해 주세요."};
+  try{navigator.clipboard.writeText(t).then(()=>{ta.style.display="none";$("logCopyMsg").textContent="복사했어요. 채팅에 붙여 넣어 주세요."},show)}catch(e){show()}};
+// 설명 창
+let lastFocus=null;
+const openInfo=()=>{lastFocus=document.activeElement;$("infoDlg").hidden=false;$("infoClose").focus()};
+const closeInfo=()=>{$("infoDlg").hidden=true;if(lastFocus&&lastFocus.focus)lastFocus.focus()};
+$("infoBtn").onclick=openInfo;$("infoClose").onclick=closeInfo;$("infoOk").onclick=closeInfo;
+$("infoDlg").addEventListener("click",e=>{if(e.target.id==="infoDlg")closeInfo()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("infoDlg").hidden){e.preventDefault();closeInfo()}},true);
+renderLog();
 renderPick();renderCard();renderDeck();
 }
 </script>
