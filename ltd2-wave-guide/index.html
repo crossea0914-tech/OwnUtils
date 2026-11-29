@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>레기온 TD 2 웨이브 가이드 v2026.11.29 21:32</title>
+<title>레기온 TD 2 웨이브 가이드 v2026.11.29 21:37</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -27,6 +27,14 @@ h1{font-size:clamp(28px,4vw,44px)}h2{font-size:clamp(24px,3vw,32px);margin-botto
 .top p{margin:6px 0 0;color:#d6ddff;font-size:15px}
 .ver{font-family:"Noto Sans KR",sans-serif;font-size:15px;font-weight:500;color:#d6ddff;vertical-align:middle;white-space:nowrap}
 .top .verline{font-size:13px;margin-top:4px}
+.mini{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;gap:8px;padding:6px max(4vw,10px);background:var(--blue);color:#fff;box-shadow:0 6px 16px -8px rgba(0,0,0,.45)}
+.mini[hidden]{display:none}
+#card{scroll-margin-top:64px}
+.mnav{flex:none;width:44px;height:40px;border-radius:10px;border:2px solid rgba(255,255,255,.45);background:transparent;color:#fff;font-size:18px;cursor:pointer}
+.mtxt{flex:1;min-width:0;text-align:left;background:transparent;border:0;color:#fff;font:15px "Noto Sans KR",sans-serif;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-height:40px}
+.mtxt b{font-family:"Black Han Sans";font-weight:400;font-size:18px;margin-right:6px}
+.mtxt .mv{display:inline-block;padding:1px 8px;border-radius:99px;margin-left:6px;font-size:13px;font-weight:700;color:#0f1533}
+.mv.g{background:#dcf3e5}.mv.m{background:#eceef5}.mv.x{background:#fbe0e3}
 .hrow{display:flex;align-items:center;gap:12px;justify-content:space-between}
 .info{flex:none;width:44px;height:44px;border-radius:99px;border:2px solid rgba(255,255,255,.7);background:transparent;color:#fff;font:700 22px "Noto Sans KR",sans-serif;cursor:pointer;line-height:1}
 .info:hover{background:rgba(255,255,255,.15)}
@@ -39,6 +47,7 @@ h1{font-size:clamp(28px,4vw,44px)}h2{font-size:clamp(24px,3vw,32px);margin-botto
 .mbody{padding:0 18px;overflow-y:auto;font-size:15px}
 .mbody h3{font-size:16px;margin:14px 0 4px}.mbody ul{margin:0;padding-left:20px}.mbody li{margin:4px 0}
 .mfoot{padding:12px 18px 16px;display:flex;justify-content:flex-end}
+.merc{margin:4px 0 2px;max-width:520px}.merc input{width:100%}
 .res.ok{border-color:var(--good)}.res.part{border-color:#c98a00}.res.bad{border-color:var(--bad)}
 .logt{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 10px}
 .logt th,.logt td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;white-space:nowrap}
@@ -135,12 +144,17 @@ footer{font-size:13px;color:var(--mute)}
 </head>
 <body>
 <header class="band top"><div class="wrap">
-  <div class="hrow"><h1>레기온 TD 2 웨이브 가이드 <span class="ver">v2026.11.29 21:32</span></h1><button type="button" class="info" id="infoBtn" aria-haspopup="dialog" aria-controls="infoDlg" aria-label="계산이 얼마나 맞는지 설명 보기" title="계산이 얼마나 맞나요?">!</button></div>
-  <p class="verline">업데이트 2026.11.29 21:32 (한국 시간) · 게임 데이터 26.11 공식 가이드 · 상성 배율 게임 내 F11 표</p>
+  <div class="hrow"><h1>레기온 TD 2 웨이브 가이드 <span class="ver">v2026.11.29 21:37</span></h1><button type="button" class="info" id="infoBtn" aria-haspopup="dialog" aria-controls="infoDlg" aria-label="계산이 얼마나 맞는지 설명 보기" title="계산이 얼마나 맞나요?">!</button></div>
+  <p class="verline">업데이트 2026.11.29 21:37 (한국 시간) · 게임 데이터 26.11 공식 가이드 · 상성 배율 게임 내 F11 표</p>
   <p>웨이브를 고르면 몬스터와 추천 타입이 나와요. ← → 키로도 넘길 수 있어요.</p>
   <div class="waves" id="waves" role="toolbar" aria-label="웨이브 선택"></div>
 </div></header>
 
+<div class="mini" id="mini" hidden>
+  <button type="button" class="mnav" id="mPrev" aria-label="이전 웨이브">←</button>
+  <button type="button" class="mtxt" id="mTxt" title="웨이브 카드로 이동"></button>
+  <button type="button" class="mnav" id="mNext" aria-label="다음 웨이브">→</button>
+</div>
 <main>
 <section class="band"><div class="wrap">
   <article class="card" id="card" aria-live="polite"></article>
@@ -148,6 +162,7 @@ footer{font-size:13px;color:var(--mute)}
   <section class="log" aria-labelledby="logT">
     <h2 id="logT" class="sub" style="margin-top:18px">결과 기록</h2>
     <p class="note" style="font-size:14px">게임에서 이 웨이브를 막았는지 눌러 주세요. 지금 덱과 전력비가 같이 저장돼요. 10~20개쯤 모이면 "기록 복사"로 붙여 넣어 주시면 판정 기준을 맞춰 드려요.</p>
+    <label class="merc">같이 온 용병 (선택, 이름만 쉼표로 구분)<input id="logMerc" maxlength="120" placeholder="예: 브루트" autocomplete="off"></label>
     <div class="row" id="logBtns">
       <button class="btn res ok" type="button" data-r="막음">막음</button>
       <button class="btn res part" type="button" data-r="일부 샘">일부 샘</button>
@@ -418,7 +433,7 @@ function renderCard(){
   if(b){const l=b.offsetLeft-s.offsetLeft,r=l+b.offsetWidth;if(l<s.scrollLeft)s.scrollLeft=l;else if(r>s.scrollLeft+s.clientWidth)s.scrollLeft=r-s.clientWidth}
 }
 let lastN=null,lastS=null;
-function renderDeck(){
+function renderDeck(){if(typeof renderMini==="function")try{renderMini()}catch(e){}
   const c=$("count"),n=units.length,d=lastN===null?0:n-(lastS&&!isSample?0:lastN);lastS=isSample;
   c.innerHTML=`내 덱 <b>${n}</b>마리${d?` <small>(${d>0?"+":""}${d})</small>`:""}${isSample?` <small>· 예시</small>`:""} <small>· 가치 약 ${fmt(deckValue().v)}골드</small>`;
   if(d){c.classList.remove("bump");void c.offsetWidth;c.classList.add("bump")}
@@ -486,20 +501,21 @@ function renderLog(){
   const L=$("logList");
   if(!logs.length){L.innerHTML=`<p class="note">아직 기록이 없어요.</p>`;return}
   const rows=logs.slice().reverse().slice(0,30);
-  L.innerHTML=`<div class="scroll"><table class="logt"><thead><tr><th>시각</th><th>웨이브</th><th>결과</th><th>판정</th><th>전력비</th><th>가치</th><th>덱</th><th></th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.t)}</td><td class="num">${r.w}</td><td>${esc(r.r)}</td><td>${esc(r.v)}</td><td class="num">${r.p==null?"–":"×"+fx(r.p)}</td><td class="num">${fmt(r.val||0)}</td><td class="deck">${esc(r.n)}마리 · ${esc(r.d)}</td><td><button type="button" data-id="${esc(r.id)}" aria-label="이 기록 삭제">×</button></td></tr>`).join("")}</tbody></table></div>${logs.length>30?`<p class="note">최근 30개만 보여요. 복사하면 전체 ${logs.length}개가 복사돼요.</p>`:""}`;
+  L.innerHTML=`<div class="scroll"><table class="logt"><thead><tr><th>시각</th><th>웨이브</th><th>결과</th><th>용병</th><th>판정</th><th>전력비</th><th>가치</th><th>덱</th><th></th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.t)}</td><td class="num">${r.w}</td><td>${esc(r.r)}</td><td class="deck">${r.m?esc(r.m):"–"}</td><td>${esc(r.v)}</td><td class="num">${r.p==null?"–":"×"+fx(r.p)}</td><td class="num">${fmt(r.val||0)}</td><td class="deck">${esc(r.n)}마리 · ${esc(r.d)}</td><td><button type="button" data-id="${esc(r.id)}" aria-label="이 기록 삭제">×</button></td></tr>`).join("")}</tbody></table></div>${logs.length>30?`<p class="note">최근 30개만 보여요. 복사하면 전체 ${logs.length}개가 복사돼요.</p>`:""}`;
 }
 $("logBtns").addEventListener("click",e=>{const b=e.target.closest("button[data-r]");if(!b)return;
   if(!units.length||isSample){$("logMsg").textContent="먼저 내 덱을 넣어 주세요.";return}
   const w=W[cur-1],j=judge(w),now=new Date(),pad=n=>String(n).padStart(2,"0");
-  logs.push({id:String(Date.now())+Math.random().toString(36).slice(2,6),t:`${now.getMonth()+1}/${now.getDate()} ${pad(now.getHours())}:${pad(now.getMinutes())}`,w:w.n,r:b.dataset.r,v:j.t,p:j.pw?Math.round(j.pw.ratio*100)/100:null,val:deckValue().v,n:units.length,d:deckSummary()});
+  logs.push({id:String(Date.now())+Math.random().toString(36).slice(2,6),t:`${now.getMonth()+1}/${now.getDate()} ${pad(now.getHours())}:${pad(now.getMinutes())}`,w:w.n,r:b.dataset.r,v:j.t,p:j.pw?Math.round(j.pw.ratio*100)/100:null,val:deckValue().v,n:units.length,d:deckSummary(),m:$("logMerc").value.split(/[,，]/).map(x=>x.trim()).filter(Boolean).join(", ")});
+  $("logMerc").value="";
   if(logs.length>500)logs=logs.slice(-500);
-  save();renderLog();$("logMsg").textContent=`${w.n}웨이브 "${b.dataset.r}" 기록했어요. (총 ${logs.length}개)`});
+  save();renderLog();const lm=logs[logs.length-1].m;$("logMsg").textContent=`${w.n}웨이브 "${b.dataset.r}"${lm?" (용병: "+lm+")":""} 기록했어요. (총 ${logs.length}개)`});
 $("logList").addEventListener("click",e=>{const b=e.target.closest("button[data-id]");if(!b)return;logs=logs.filter(r=>r.id!==b.dataset.id);save();renderLog()});
 let clearArm=false;
 $("logClear").onclick=()=>{if(!logs.length)return;if(!clearArm){clearArm=true;$("logClear").textContent="한 번 더 누르면 모두 지워져요";setTimeout(()=>{clearArm=false;$("logClear").textContent="기록 모두 지우기"},4000);return}
   logs=[];clearArm=false;$("logClear").textContent="기록 모두 지우기";save();renderLog();$("logCopyMsg").textContent="기록을 모두 지웠어요."};
 $("logCopy").onclick=()=>{if(!logs.length){$("logCopyMsg").textContent="복사할 기록이 없어요.";return}
-  const t=`결과 기록 ${logs.length}개 (페이지 v2026.11.29 21:32)\n시각|웨이브|결과|판정|전력비|가치|마릿수|덱\n`+logs.map(r=>[r.t,r.w,r.r,r.v,r.p==null?"-":r.p,r.val,r.n,r.d].join("|")).join("\n");
+  const t=`결과 기록 ${logs.length}개 (페이지 v2026.11.29 21:37)\n시각|웨이브|결과|용병|판정|전력비|가치|마릿수|덱\n`+logs.map(r=>[r.t,r.w,r.r,r.m||"-",r.v,r.p==null?"-":r.p,r.val,r.n,r.d].join("|")).join("\n");
   const ta=$("logText");ta.value=t;
   const show=()=>{ta.style.display="block";ta.focus();ta.select();$("logCopyMsg").textContent="자동 복사가 막혀서 아래 글을 직접 복사해 주세요."};
   try{navigator.clipboard.writeText(t).then(()=>{ta.style.display="none";$("logCopyMsg").textContent="복사했어요. 채팅에 붙여 넣어 주세요."},show)}catch(e){show()}};
@@ -511,6 +527,14 @@ $("infoBtn").onclick=openInfo;$("infoClose").onclick=closeInfo;$("infoOk").oncli
 $("infoDlg").addEventListener("click",e=>{if(e.target.id==="infoDlg")closeInfo()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("infoDlg").hidden){e.preventDefault();closeInfo()}},true);
 renderLog();
+// 스크롤하면 상단에 현재 웨이브 요약
+function renderMini(){const w=W[cur-1],j=judge(w);
+  $("mTxt").innerHTML=`<b>${w.n}웨이브</b>${esc(w.name)} · ${w.atk} 공격 / ${DL(w.def)} · 추천 ${recAtk(w.def)} 공격${j?` <span class="mv ${j.c}">${j.t}${j.pw?" ×"+fx(j.pw.ratio):""}</span>`:""}`}
+$("mPrev").onclick=()=>go(cur-1);$("mNext").onclick=()=>go(cur+1);
+$("mTxt").onclick=()=>$("card").scrollIntoView({behavior:"smooth",block:"start"});
+const showMini=v=>{$("mini").hidden=!v};
+if(typeof IntersectionObserver!=="undefined"){const io=new IntersectionObserver(es=>{for(const e of es)showMini(!e.isIntersecting&&e.boundingClientRect.top<0)});io.observe($("card"))}
+else window.addEventListener("scroll",()=>{const r=$("card").getBoundingClientRect();showMini(r.bottom<0)},{passive:true});
 renderPick();renderCard();renderDeck();
 }
 </script>
